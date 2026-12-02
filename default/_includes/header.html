@@ -9,6 +9,11 @@
             <a href="{{ page.lang.url }}/{{ catKey }}">{{ catValue.label }}</a>
             {% endif %}
             {% endfor %}
+            {% set ns = namespace(hasTags=false) %}
+            {% for tagKey, tag in site.tags.items() %}{% if tag.url %}{% set ns.hasTags = true %}{% endif %}{% endfor %}
+            {% if ns.hasTags %}
+            <a href="{% if page.lang.url == '/' %}/tags{% else %}{{ page.lang.url }}/tags{% endif %}">Tags</a>
+            {% endif %}
         </div>
         {% if site.search.enabled %}
         <form action="/search/results.html" method="get" role="search">

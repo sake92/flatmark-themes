@@ -1,0 +1,7 @@
+{% if page.tags %}
+<ul class="tag-list" aria-label="Tags">
+{% for tag in page.tags %}
+    <li>{% if tag.url %}<a href="{{ tag.url }}">{{ tag.label }}</a>{% else %}{{ tag.label }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}

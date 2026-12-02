@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.tag.label }} | {{ site.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ page.tag.label }}</h1>
+{% if page.tag.description %}<p>{{ page.tag.description }}</p>{% endif %}
+<ul class="tagged-pages">
+{% for item in paginator.items %}
+    <li>
+        <a href="{{ item.url }}">{{ item.title }}</a>
+        {% if item.publish_date %}<small><time datetime="{{ item.publish_date | date('yyyy-MM-dd') }}">{{ item.publish_date | date('yyyy-MM-dd') }}</time></small>{% endif %}
+    </li>
+{% endfor %}
+</ul>
+<p><a href="{% if page.lang.url == '/' %}/tags{% else %}{{ page.lang.url }}/tags{% endif %}">All tags</a></p>
+{% endblock %}

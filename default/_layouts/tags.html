@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ page.title }}</h1>
+<ul class="tag-list">
+{% for key, tag in site.tags.items() %}
+    {% if tag.url %}<li><a href="{{ tag.url }}">{{ tag.label }}</a> <small>({{ tag.count }})</small></li>{% endif %}
+{% endfor %}
+</ul>
+{% endblock %}
